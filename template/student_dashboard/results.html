@@ -1,0 +1,29 @@
+{% extends 'student_dashboard/base3.html' %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">My Results</h1>
+
+<div class="card p-3">
+    <table class="table table-striped align-middle mb-0">
+        <thead>
+            <tr><th>Booking</th><th>Examination</th><th>Date</th><th>Total marks</th><th>Max marks</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for b in results %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.slot.exam.name }}</td>
+                <td>{{ b.slot.date }}</td>
+                <td>{{ b.total_marks }}</td>
+                <td>{{ b.slot.exam.max_marks }}</td>
+                <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('result_detail', booking_id=b.id) }}">Details</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-secondary">No published results yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

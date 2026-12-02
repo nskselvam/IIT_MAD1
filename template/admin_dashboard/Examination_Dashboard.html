@@ -1,0 +1,100 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Examinations{% endblock %}
+
+{% block content %}
+
+<h1 class="h3 fw-bold mb-4">Examinations</h1>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Create an examination</h2>
+    <form method="POST" action="{{ url_for('exams_dashboard') }}" class="row g-2">
+        <div class="col-md-3">
+            <label class="form-label">Name</label>
+            <input class="form-control" name="name" placeholder="e.g. Python Viva" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Course</label>
+            <select class="form-select" name="course_id" required>
+                {% for c in courses %}
+                <option value="{{ c.id }}">{{ c.code }} - {{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Type</label>
+            <select class="form-select" name="exam_type">
+                {% for t in exam_types %}
+                <option>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Duration (min)</label>
+            <input class="form-control" name="duration" type="number" value="30" min="1" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Max marks</label>
+            <input class="form-control" name="max_marks" type="number" value="100" min="1" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Slot creation start</label>
+            <input class="form-control" name="slot_creation_start" type="date" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Slot creation end</label>
+            <input class="form-control" name="slot_creation_end" type="date" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Booking start</label>
+            <input class="form-control" name="booking_start" type="date" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Booking end</label>
+            <input class="form-control" name="booking_end" type="date" required>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" type="submit">Create</button>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    <table class="table table-striped align-middle mb-0">
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Course</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for e in exams %}
+            <tr>
+                <td>{{ e.id }}</td>
+                <td>{{ e.name }}</td>
+                <td>{{ e.course.code }}</td>
+                <td>{{ e.exam_type }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('change_exam_status', exam_id=e.id) }}" class="d-flex gap-1">
+                        <select class="form-select form-select-sm" name="status">
+                            {% for s in exam_statuses %}
+                            <option {% if e.status == s %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-sm btn-outline-success" type="submit">Set</button>
+                    </form>
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('rubrics', exam_id=e.id) }}">Rubrics</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_exam', exam_id=e.id) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('delete_exam', exam_id=e.id) }}" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-secondary">No examinations yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<p class="text-secondary small mt-2">Use the status dropdown to open/close examiner slot creation and student booking.</p>
+
+{% endblock %}

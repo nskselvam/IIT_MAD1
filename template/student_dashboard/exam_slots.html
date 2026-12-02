@@ -1,0 +1,43 @@
+{% extends 'student_dashboard/base3.html' %}
+
+{% block title %}Slots{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-1">Slots: {{ exam.name }}</h1>
+<p class="text-secondary mb-4">{{ exam.course.code }} &middot; {{ exam.exam_type }} &middot; {{ exam.duration }} min &middot; Max marks: {{ exam.max_marks }}</p>
+
+{% if already_booked %}
+<div class="alert alert-info">You already have a booking for this examination.
+    <a href="{{ url_for('bookings') }}">View my bookings</a></div>
+{% endif %}
+
+<div class="card p-3">
+    <table class="table table-striped align-middle mb-0">
+        <thead>
+            <tr><th>ID</th><th>Date</th><th>Time</th><th>Examiner</th><th>Seats left</th><th></th></tr>
+        </thead>
+        <tbody>
+            {% for s in slots %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.date }}</td>
+                <td>{{ s.start_time }} - {{ s.end_time }}</td>
+                <td>{{ s.examiner.username }}</td>
+                <td>{{ s.available_seats }}</td>
+                <td>
+                    {% if not already_booked %}
+                    <form method="POST" action="{{ url_for('book_slot', slot_id=s.id) }}">
+                        <button class="btn btn-sm btn-primary" type="submit">Book</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-secondary">No available slots for this examination.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-secondary mt-3" href="{{ url_for('student_exams_route') }}">Back to examinations</a>
+{% endblock %}

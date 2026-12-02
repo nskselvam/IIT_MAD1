@@ -1,0 +1,32 @@
+{% extends 'examiner_dashboard/base2.html' %}
+
+{% block title %}Edit Slot{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Edit slot #{{ slot.id }} - {{ slot.exam.name }}</h1>
+
+<div class="card p-4" style="max-width: 600px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Date</label>
+            <input class="form-control" name="date" type="date" value="{{ slot.date }}" required>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Start time</label>
+                <input class="form-control" name="start_time" type="time" value="{{ slot.start_time }}" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">End time</label>
+                <input class="form-control" name="end_time" type="time" value="{{ slot.end_time }}" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Capacity</label>
+            <input class="form-control" name="capacity" type="number" min="1" value="{{ slot.capacity }}" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('examiner_slots_route') }}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

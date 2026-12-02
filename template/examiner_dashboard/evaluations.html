@@ -1,0 +1,47 @@
+{% extends 'examiner_dashboard/base2.html' %}
+
+{% block title %}Evaluations{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Evaluations</h1>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Pending</h2>
+    <table class="table table-striped mb-0">
+        <thead><tr><th>Booking</th><th>Student</th><th>Examination</th><th>Slot</th><th></th></tr></thead>
+        <tbody>
+            {% for b in pending %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.student.username }}</td>
+                <td>{{ b.slot.exam.name }}</td>
+                <td>{{ b.slot.date }} {{ b.slot.start_time }}</td>
+                <td><a class="btn btn-sm btn-primary" href="{{ url_for('evaluate', booking_id=b.id) }}">Evaluate</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No pending evaluations.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card p-3">
+    <h2 class="h5 fw-bold">Completed</h2>
+    <table class="table table-striped mb-0">
+        <thead><tr><th>Booking</th><th>Student</th><th>Examination</th><th>Total marks</th><th>Remarks</th></tr></thead>
+        <tbody>
+            {% for b in done %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.student.username }}</td>
+                <td>{{ b.slot.exam.name }}</td>
+                <td>{{ b.total_marks }}</td>
+                <td>{{ b.remarks }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No completed evaluations yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

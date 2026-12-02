@@ -1,0 +1,60 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Examinations{% endblock %}
+
+{% block content %}
+
+
+<h1 class="h3 fw-bold mb-1">Rubrics - {{ exam.name }}</h1>
+<p class="text-secondary mb-4">{{ exam.course.code }} | {{ exam.exam_type }} | Max marks: {{ exam.max_marks }}</p>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Add a criterion</h2>
+    <form method="POST" class="row g-2">
+        <div class="col-md-3">
+            <input class="form-control" name="criterion" placeholder="Criterion name" required>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="max_marks" type="number" placeholder="Max marks" min="1" required>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="weightage" type="number" placeholder="Weightage %" min="1" max="100" required>
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="description" placeholder="Description">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Add</button>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr><th>ID</th><th>Criterion</th><th>Max marks</th><th>Weightage</th><th>Description</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for r in rubrics %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.criterion }}</td>
+                <td>{{ r.max_marks }}</td>
+                <td>{{ r.weightage }}%</td>
+                <td>{{ r.description }}</td>
+                <td>
+                    <form method="POST" class="d-inline">
+                        <input type="hidden" name="delete" value="{{ r.id }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-secondary">No rubric criteria yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a class="btn btn-outline-secondary mt-3" href="{{ url_for('exams_dashboard') }}">Back to examinations</a>
+
+{% endblock %}

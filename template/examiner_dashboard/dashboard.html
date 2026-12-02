@@ -1,0 +1,77 @@
+{% extends 'examiner_dashboard/base2.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Examiner Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon bg-info-subtle text-info"><i class="bi bi-journal-text"></i></span>
+            <div>
+                <div class="fs-3 fw-bold">{{ stats.exams }}</div>
+                <div class="text-secondary small">Assigned examinations</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-calendar-event"></i></span>
+            <div>
+                <div class="fs-3 fw-bold">{{ stats.slots }}</div>
+                <div class="text-secondary small">My slots</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon bg-success-subtle text-success"><i class="bi bi-people"></i></span>
+            <div>
+                <div class="fs-3 fw-bold">{{ stats.booked }}</div>
+                <div class="text-secondary small">Students booked</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-clipboard-check"></i></span>
+            <div>
+                <div class="fs-3 fw-bold">{{ stats.pending }}</div>
+                <div class="text-secondary small">Pending evaluations</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Assigned examinations</h2>
+    <table class="table table-striped mb-0">
+        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Type</th><th>Status</th></tr></thead>
+        <tbody>
+            {% for e in assigned_exams %}
+            <tr><td>{{ e.id }}</td><td>{{ e.name }}</td><td>{{ e.course.code }}</td><td>{{ e.exam_type }}</td><td>{{ e.status }}</td></tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No assigned examinations yet. Create a slot to get assigned.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card p-3">
+    <h2 class="h5 fw-bold">Examinations open for slot creation</h2>
+    <table class="table table-striped mb-0">
+        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Type</th><th></th></tr></thead>
+        <tbody>
+            {% for e in open_exams %}
+            <tr>
+                <td>{{ e.id }}</td><td>{{ e.name }}</td><td>{{ e.course.code }}</td><td>{{ e.exam_type }}</td>
+                <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('examiner_slots_route') }}">Create slots</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No examinations are open for slot creation.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

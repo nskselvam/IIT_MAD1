@@ -1,0 +1,38 @@
+{% extends 'student_dashboard/base3.html' %}
+
+{% block title %}Result{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-1">Result: {{ booking.slot.exam.name }}</h1>
+<p class="text-secondary mb-4">{{ booking.slot.date }} {{ booking.slot.start_time }} &middot; Examiner: {{ booking.slot.examiner.username }}</p>
+
+<div class="card p-3 mb-4">
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr><th>Criterion</th><th>Marks</th><th>Max marks</th><th>Weightage</th></tr>
+        </thead>
+        <tbody>
+            {% for e in evaluations %}
+            <tr>
+                <td>{{ e.rubric.criterion }}</td>
+                <td>{{ e.marks }}</td>
+                <td>{{ e.rubric.max_marks }}</td>
+                <td>{{ e.rubric.weightage }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="fw-bold"><td>Total</td><td>{{ booking.total_marks }}</td><td>{{ booking.slot.exam.max_marks }}</td><td></td></tr>
+        </tfoot>
+    </table>
+</div>
+
+{% if booking.remarks %}
+<div class="card p-3">
+    <h2 class="h5 fw-bold">Examiner feedback</h2>
+    <p class="mb-0">{{ booking.remarks }}</p>
+</div>
+{% endif %}
+
+<a class="btn btn-outline-secondary mt-3" href="{{ url_for('results') }}">Back to results</a>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Edit course</h1>
+
+<div class="card p-4" style="max-width: 600px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Code</label>
+            <input class="form-control" name="code" value="{{ course.code }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Name</label>
+            <input class="form-control" name="name" value="{{ course.name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea class="form-control" name="description">{{ course.description }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Status</label>
+            <select class="form-select" name="status">
+                <option {% if course.status == 'Active' %}selected{% endif %}>Active</option>
+                <option {% if course.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('course_dashboard') }}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} - EMP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="registration-page">
+    <nav class="navbar navbar-expand-lg navbar-dark portal-navbar px-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{{url_for('admin_dashboard')}}">
+                <span class="portal-logo-sm me-1">E</span> EMP Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="adminNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_dashboard') }}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('course_dashboard') }}"><i class="bi bi-book me-1"></i>Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('exams_dashboard') }}"><i class="bi bi-journal-text me-1"></i>Examinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_examiners') }}"><i class="bi bi-person-badge me-1"></i>Examiners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_students') }}"><i class="bi bi-people me-1"></i>Students</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_slots') }}"><i class="bi bi-calendar-event me-1"></i>Slots</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_bookings') }}"><i class="bi bi-bookmark-check me-1"></i>Bookings</a></li>
+                </ul>
+                <form class="d-flex me-2" action="{{ url_for('search') }}" method="GET">
+                    <input class="form-control me-2" type="search" name="q" placeholder="Search name or ID" value="{{ request.args.get('q', '') }}">
+                    <button class="btn btn-outline-light" type="submit">Search</button>
+                </form>
+                <a class="btn btn-outline-light" href="{{ url_for('logout_route') }}">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

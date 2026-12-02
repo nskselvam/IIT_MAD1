@@ -1,0 +1,63 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Examiners{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Examiners</h1>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Add an examiner</h2>
+    <form method="POST" action="{{ url_for('admin_examiners', action='add_examiner') }}" class="row g-2">
+        <div class="col-md-3">
+            <input class="form-control" name="full_name" placeholder="Full name" required>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="password" type="password" placeholder="Password (10+)" minlength="10" required>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="department" placeholder="Department">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Add</button>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    <table class="table table-striped align-middle mb-0">
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for e in examiners %}
+            <tr>
+                <td>{{ e.id }}</td>
+                <td>{{ e.username }}</td>
+                <td>{{ e.dept }}</td>
+                <td>
+                    {% if e.approval_status %}
+                    <span class="badge text-bg-success">Approved</span>
+                    {% else %}
+                    <span class="badge text-bg-warning">Pending / Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if e.approval_status %}
+                    <form method="POST" action="{{ url_for('admin_examiners', action='deactivate_examiner', user_id=e.id) }}" class="d-inline">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Deactivate</button>
+                    </form>
+                    {% else %}
+                    <form method="POST" action="{{ url_for('admin_examiners', action='approve_examiner', user_id=e.id) }}" class="d-inline">
+                        <button class="btn btn-sm btn-outline-success" type="submit">Approve</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No examiners yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

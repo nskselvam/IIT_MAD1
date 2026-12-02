@@ -1,0 +1,76 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Courses</h1>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Add a course</h2>
+    <form method="POST" action="{{ url_for('course_dashboard', action='add') }}" class="row g-2">
+        <div class="col-md-2">
+            <input class="form-control" name="code" placeholder="Code (CS101)" required>
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="name" placeholder="Course name" required>
+        </div>
+        <div class="col-md-5">
+            <input class="form-control" name="description" placeholder="Description">
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Add</button>
+        </div>
+    </form>
+</div>
+
+{% if edit_course %}
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold">Edit course: {{ edit_course.code }}</h2>
+    <form method="POST" action="{{ url_for('course_dashboard', action='edit', id=edit_course.id) }}" class="row g-2">
+        <div class="col-md-2">
+            <input class="form-control" name="code" value="{{ edit_course.code }}" required>
+        </div>
+        <div class="col-md-3">
+            <input class="form-control" name="name" value="{{ edit_course.name }}" required>
+        </div>
+        <div class="col-md-5">
+            <input class="form-control" name="description" value="{{ edit_course.description or '' }}">
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button class="btn btn-primary w-100" type="submit">Save</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('course_dashboard') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="card p-3">
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr><th>ID</th><th>Code</th><th>Name</th><th>Description</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for c in courses %}
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.code }}</td>
+                <td>{{ c.name }}</td>
+                <td>{{ c.description }}</td>
+                <td>{{ c.status }}</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('course_dashboard' , action='edit', id=c.id) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('course_dashboard', action='delete', id=c.id) }}" class="d-inline">
+                        <input type="hidden" name="delete" value="{{ c.id }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-secondary">No courses yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+
+{% endblock %}

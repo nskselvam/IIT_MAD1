@@ -1,0 +1,29 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Students</h1>
+
+<div class="card p-3">
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Student number</th><th>Department</th><th>Phone</th><th>Joined</th></tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.username }}</td>
+                <td>{{ s.stud_number }}</td>
+                <td>{{ s.dept }}</td>
+                <td>{{ s.phone_no }}</td>
+                <td>{{ s.created_at.strftime('%Y-%m-%d') if s.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="text-secondary">No students registered yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

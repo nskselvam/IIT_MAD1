@@ -1,0 +1,35 @@
+{% extends 'examiner_dashboard/base2.html' %}
+
+{% block title %}Slot Students{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-1">Students for slot #{{ slot.id }}</h1>
+<p class="text-secondary mb-4">{{ slot.exam.name }} &middot; {{ slot.date }} {{ slot.start_time }} - {{ slot.end_time }}</p>
+
+<div class="card p-3">
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr><th>Booking</th><th>Student</th><th>Student number</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.student.username }}</td>
+                <td>{{ b.student.stud_number }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                    {% if b.status == 'Booked' %}
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('evaluate', booking_id=b.id) }}">Evaluate</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No students booked yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-outline-secondary mt-3" href="{{ url_for('examiner_slots_route') }}">Back to slots</a>
+{% endblock %}

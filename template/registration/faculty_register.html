@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Examiner Registration{% endblock %}
+{% block description %}Register as an examiner{% endblock %}
+{% block content %}
+
+    <main class="registration-page d-flex justify-content-center align-items-center px-3 py-5">
+        <section class="registration-card card w-100 p-4 p-sm-5" aria-labelledby="registration-title">
+            <p class="landing-eyebrow text-uppercase fw-bold small mb-2">Welcome to EMP</p>
+            <h1 id="registration-title" class="h3 fw-bold">Register as an examiner</h1>
+            <p class="text-secondary mb-4">Your account needs admin approval before you can sign in.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+            <form method="POST" action="{{ url_for('faculty_register') }}">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="username">Username</label>
+                    <input class="form-control" id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="password">Password (10 or more characters)</label>
+                    <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" minlength="10" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="confirm-password">Confirm password</label>
+                    <input class="form-control" id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="10" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="department">Department</label>
+                    <input class="form-control" id="department" name="department" type="text" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" for="phone">Contact phone</label>
+                    <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Create account</button>
+            </form>
+            <p class="mt-4 mb-0">Already registered? <a href="{{ url_for('login_route') }}">Sign in</a></p>
+        </section>
+    </main>
+
+{% endblock %}

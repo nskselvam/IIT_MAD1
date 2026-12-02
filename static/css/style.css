@@ -1,0 +1,122 @@
+.portal-navbar {
+    min-height: 100px;
+    background: #15203c;
+}
+
+.portal-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: #596cde;
+    font-size: 1.75rem;
+}
+
+.portal-description {
+    color: #c3cce0;
+    letter-spacing: 0.04em;
+}
+
+.landing {
+    min-height: calc(100vh - 100px);
+    background: #f2f5fa;
+}
+
+.landing-eyebrow {
+    color: #536da9;
+    letter-spacing: 0.15em;
+}
+
+.landing-title {
+    color: #192a50;
+    letter-spacing: -0.05em;
+}
+
+.landing-summary {
+    color: #727d88;
+    line-height: 1.8;
+}
+
+.workspace-card {
+    border-color: #dce5f4;
+}
+
+.workspace-title {
+    color: #19263f;
+}
+
+.workspace-step-title {
+    color: #243655;
+}
+
+.workspace-step-description {
+    color: #7a8aa3;
+}
+
+.registration-page {
+    background: #f2f5fa;
+    min-height: calc(100vh - 100px);
+}
+
+.registration-card {
+    max-width: 520px;
+    border-color: #dce5f4;
+}
+
+/* ---- admin panel polish ---- */
+
+.portal-logo-sm {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #596cde;
+    color: #fff;
+    font-weight: 700;
+}
+
+.navbar.portal-navbar {
+    min-height: 70px;
+    box-shadow: 0 2px 10px rgba(10, 16, 35, 0.35);
+}
+
+.navbar.portal-navbar .nav-link {
+    color: #c3cce0;
+    margin-right: 0.25rem;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar.portal-navbar .nav-link:hover {
+    color: #fff;
+}
+
+.navbar.portal-navbar .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+    border-bottom-color: #596cde;
+}
+
+main .card {
+    border: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 8px rgba(21, 32, 60, 0.08);
+}
+
+main .table tbody tr:hover {
+    background: #f6f8fc;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+a.stat-link:hover .card {
+    transform: translateY(-2px);
+    transition: transform 0.15s;
+}

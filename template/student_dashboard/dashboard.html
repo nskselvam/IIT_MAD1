@@ -1,0 +1,73 @@
+{% extends 'student_dashboard/base3.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Student Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('student_exams_route') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-journal-text"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.available }}</div>
+                    <div class="text-secondary small">Available examinations</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('bookings') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-info-subtle text-info"><i class="bi bi-calendar-event"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.upcoming }}</div>
+                    <div class="text-secondary small">Upcoming examinations</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('bookings') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-secondary-subtle text-secondary"><i class="bi bi-bookmark-check"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.total }}</div>
+                    <div class="text-secondary small">Total bookings</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-3">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('results') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-success-subtle text-success"><i class="bi bi-award"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.results }}</div>
+                    <div class="text-secondary small">Published results</div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="card p-3">
+    <h2 class="h5 fw-bold">Upcoming examinations</h2>
+    <table class="table table-striped mb-0">
+        <thead><tr><th>Booking</th><th>Examination</th><th>Date</th><th>Time</th></tr></thead>
+        <tbody>
+            {% for b in upcoming %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.slot.exam.name }}</td>
+                <td>{{ b.slot.date }}</td>
+                <td>{{ b.slot.start_time }} - {{ b.slot.end_time }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-secondary">No upcoming examinations. <a href="{{ url_for('student_exams_route') }}">Book one now</a>.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

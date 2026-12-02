@@ -1,0 +1,28 @@
+{% extends 'examiner_dashboard/base2.html' %}
+
+{% block title %}Evaluate{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-1">Evaluate: {{ booking.student.username }}</h1>
+<p class="text-secondary mb-4">{{ booking.slot.exam.name }} &middot; {{ booking.slot.date }} {{ booking.slot.start_time }} &middot; Max marks: {{ booking.slot.exam.max_marks }}</p>
+
+<div class="card p-4" style="max-width: 700px;">
+    <form method="POST">
+        {% for r in rubrics %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">{{ r.criterion }} (max {{ r.max_marks }}, weightage {{ r.weightage }}%)</label>
+            {% if r.description %}
+            <p class="text-secondary small mb-1">{{ r.description }}</p>
+            {% endif %}
+            <input class="form-control" name="marks_{{ r.id }}" type="number" min="0" max="{{ r.max_marks }}" value="0" required>
+        </div>
+        {% endfor %}
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Remarks</label>
+            <textarea class="form-control" name="remarks" rows="3" placeholder="Feedback for the student"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit evaluation</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('evaluations') }}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

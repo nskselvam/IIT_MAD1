@@ -1,0 +1,108 @@
+{% extends 'admin_dashboard/base1.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Admin Dashboard</h1>
+
+{% if pending > 0 %}
+<div class="alert alert-warning">
+    {{ pending }} examiner registration(s) waiting for approval.
+    <a href="{{ url_for('admin_examiners') }}">Review now</a>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-lg-2">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('course_dashboard') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-book"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.courses }}</div>
+                    <div class="text-secondary small">Courses</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('exams_dashboard') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-info-subtle text-info"><i class="bi bi-journal-text"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.exams }}</div>
+                    <div class="text-secondary small">Examinations</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('admin_examiners') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-person-badge"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.examiners }}</div>
+                    <div class="text-secondary small">Examiners</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('admin_students') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-success-subtle text-success"><i class="bi bi-people"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.students }}</div>
+                    <div class="text-secondary small">Students</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('admin_slots') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-calendar-event"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.slots }}</div>
+                    <div class="text-secondary small">Slots</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <a class="stat-link text-decoration-none text-reset" href="{{ url_for('admin_bookings') }}">
+            <div class="card p-3 d-flex flex-row align-items-center gap-3">
+                <span class="stat-icon bg-secondary-subtle text-secondary"><i class="bi bi-bookmark-check"></i></span>
+                <div>
+                    <div class="fs-3 fw-bold">{{ stats.bookings }}</div>
+                    <div class="text-secondary small">Bookings</div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="card p-3">
+    <h2 class="h5 fw-bold">Recent bookings</h2>
+    <table class="table table-striped mb-0">
+        <thead>
+            <tr><th>ID</th><th>Student</th><th>Examination</th><th>Slot date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for b in recent_bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.student.username }}</td>
+                <td>{{ b.slot.exam.name }}</td>
+                <td>{{ b.slot.date }} {{ b.slot.start_time }}</td>
+                <td>
+                    {% set colors = {'Booked': 'primary', 'Cancelled': 'danger', 'Completed': 'success'} %}
+                    <span class="badge text-bg-{{ colors.get(b.status, 'secondary') }}">{{ b.status }}</span>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-secondary">No bookings yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}LOGIN{% endblock %}
+{% block description %}Login to your account{% endblock %}
+{% block content %}
+
+    <main class="registration-page d-flex justify-content-center align-items-center px-3 py-5">
+        <section class="registration-card card w-100 p-4 p-sm-5" aria-labelledby="login-title">
+            <p class="landing-eyebrow text-uppercase fw-bold small mb-2">Welcome to EMP</p>
+            <h1 id="login-title" class="h3 fw-bold">Sign in to your workspace</h1>
+            <p class="text-secondary mb-4">Your examinations, organized.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+            <form method="POST" action="{{ url_for('login_route') }}">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="username">Username</label>
+                    <input class="form-control" id="username" name="username" type="text" autocomplete="username" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" for="password">Password</label>
+                    <input class="form-control" id="password" name="password" type="password"
+                        autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Sign in</button>
+            </form>
+            <p class="mt-4 mb-0">New here?
+                <a href="{{ url_for('student_register') }}">Register as a student</a> or
+                <a href="{{ url_for('faculty_register') }}">as an examiner</a>.
+            </p>
+        </section>
+    </main>
+
+{% endblock %}

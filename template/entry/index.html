@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Examination Management{% endblock %}
+{% block description %}Examination Management{% endblock %}
+{% block content %} 
+<main class="landing container-fluid d-flex align-items-center px-4 py-5">
+        <div class="row align-items-center g-5 w-100 mx-0">
+            <section class="col-md-7" aria-labelledby="landing-title">
+                <p class="landing-eyebrow fw-bold text-uppercase">One portal. Every examination.</p>
+                <h1 id="landing-title" class="landing-title display-3 fw-bold mt-4 mb-4">Less coordination.<br>More learning.</h1>
+                <p class="landing-summary fs-4">Plan examinations, book your next slot, and keep every evaluation in one place.
+                    A clear workspace for administrators, examiners and students.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                   <a class="btn btn-primary btn-lg" href="{{ url_for('login_route') }}">Sign in to your workspace</a>
+                   <a class="btn btn-outline-primary btn-lg" href="{{ url_for('student_register') }}">Join as a student</a>
+                </div>
+                <a class="btn btn-link text-decoration-none text-start p-0 mt-4" href="{{ url_for('faculty_register') }}">Faculty member? Register as an examiner &rarr;</a>
+            </section>
+
+            <section class="col-md-5" aria-labelledby="workspace-title">
+                <div class="workspace-card card rounded-4 shadow-sm p-4 p-lg-5">
+                    <div class="card-body p-0">
+                        <span class="badge text-bg-primary text-uppercase">Your examination workspace</span>
+                        <h2 id="workspace-title" class="workspace-title fs-2 fw-bold mt-4 mb-5">From planning to published results</h2>
+                        <ol class="workspace-steps text-primary ps-4 mb-0">
+                            <li class="ps-2 mb-4">
+                                <h3 class="workspace-step-title fs-5 fw-bold">Plan with confidence</h3>
+                                <p class="workspace-step-description mb-0">Courses, timelines, examiner assignments and rubrics.</p>
+                            </li>
+                            <li class="ps-2 mb-4">
+                                <h3 class="workspace-step-title fs-5 fw-bold">Find your time</h3>
+                                <p class="workspace-step-description mb-0">Capacity-aware booking with conflict checks.</p>
+                            </li>
+                            <li class="ps-2">
+                                <h3 class="workspace-step-title fs-5 fw-bold">Evaluate consistently</h3>
+                                <p class="workspace-step-description mb-0">Weighted criteria, feedback and private results.</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+{% endblock %}

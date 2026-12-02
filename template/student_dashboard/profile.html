@@ -1,0 +1,29 @@
+{% extends 'student_dashboard/base3.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">My Profile</h1>
+
+<div class="card p-4" style="max-width: 600px;">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Name</label>
+            <input class="form-control" name="username" value="{{ user.username }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Student number</label>
+            <input class="form-control" name="student_number" value="{{ user.stud_number or '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Department</label>
+            <input class="form-control" name="department" value="{{ user.dept or '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Phone</label>
+            <input class="form-control" name="phone" value="{{ user.phone_no or '' }}">
+        </div>
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+</div>
+{% endblock %}
